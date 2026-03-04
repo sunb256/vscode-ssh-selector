@@ -1,0 +1,57 @@
+{
+  "name": "vscode-ssh-selector",
+  "displayName": "VSCode SSH Selector",
+  "description": "Select and jump to recently opened Remote SSH folders from a quick pick.",
+  "version": "0.0.2",
+  "publisher": "sunb256",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:vscodeSshSelector.pickRecentRemoteSsh"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscodeSshSelector.pickRecentRemoteSsh",
+        "title": "Remote SSH: Select Recent Destination"
+      }
+    ],
+    "configuration": {
+      "title": "VSCode SSH Selector",
+      "properties": {
+        "vscodeSshSelector.sortOrder": {
+          "type": "string",
+          "enum": [
+            "recent",
+            "alphabetical"
+          ],
+          "default": "recent",
+          "description": "Sort order for recent Remote SSH destinations in quick pick."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/test/**/*.test.js",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.2",
+    "@types/node": "^20.17.57",
+    "@types/sql.js": "^1.4.9",
+    "@types/vscode": "^1.95.0",
+    "typescript": "^5.7.2"
+  }
+}
